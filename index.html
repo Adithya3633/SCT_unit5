@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Security & File Handling Notes</title>
+
+  <!-- Styles -->
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0b1220;
+      --card: #f5f7fb;
+      --muted: #556;
+      --accent: #0b5fff;
+      --pre-bg: #0b1220;
+      --pre-text: #eaf1ff;
+    }
+
+    body.dark {
+      --bg: #071018;
+      --text: #e6eef6;
+      --card: #0b1220;
+      --muted: #9aa6b2;
+      --accent: #58a6ff;
+      --pre-bg: #0f1a28;
+      --pre-text: #d9e6ff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    header, footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    header h1, footer small { margin: 0; }
+    .controls { display: flex; gap: 10px; align-items: center; }
+
+    .btn {
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; border: none;
+      background-color: var(--accent); color: #fff;
+    }
+    .btn.ghost { background: transparent; border: 1px solid var(--muted); color: var(--accent); }
+
+    section.card {
+      background: var(--card); padding: 15px; margin: 12px 0; border-radius: 10px;
+    }
+
+    pre code {
+      display: block;
+      background: var(--pre-bg);
+      color: var(--pre-text);
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre;
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      body { padding: 12px; font-size: 15px; }
+      header, footer { flex-direction: column; text-align: center; }
+      h1 { font-size: 18px; }
+    }
+  </style>
+</head>
+
+<body id="body">
+  <div class="container">
+<<div class="page" id="app" data-theme="light" role="main">
+  <header class="header">
+    <h1>Python Functions — Quick Exam-Friendly Notes</h1>
+    <div class="controls">
+      <label class="toggle">
+        <input id="themeToggle" type="checkbox" aria-label="Toggle dark mode"/>
+        <span class="slider"></span>
+      </label>
+      <button id="copyAll" class="btn small">Copy All</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="card">
+      <h2>1. What is a Function in Python?</h2>
+      <p class="lead">
+        A <strong>function</strong> is a reusable block of code that performs a specific task — helps modularity,
+        readability, security and reuse.
+      </p>
+
+      <div class="codewrap">
+        <div class="code-head">
+          <span>Syntax</span>
+          <button class="btn small copy" data-target="code-syntax">Copy</button>
+        </div>
+        <pre><code id="code-syntax" class="language-python">def function_name(parameters):
+    # function body
+    return value</code></pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Five Main Types of Functions</h2>
+      <ol class="list">
+        <li><strong>Built-in Functions</strong> — e.g. <code>print()</code>, <code>len()</code>, <code>type()</code></li>
+        <li><strong>User-Defined Functions</strong> — created with <code>def</code></li>
+        <li><strong>Lambda (Anonymous) Functions</strong> — one-line functions using <code>lambda</code></li>
+        <li><strong>Recursive Functions</strong> — functions that call themselves</li>
+        <li><strong>Functions with Arguments</strong> — positional, keyword, default, <code>*args</code>, <code>**kwargs</code></li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>3. Demonstration — Simple Examples</h2>
+
+      <div class="codewrap">
+        <div class="code-head">
+          <span>Greet &amp; Add</span>
+          <button class="btn small copy" data-target="code-demo">Copy</button>
+        </div>
+        <pre><code id="code-demo" class="language-python">def greet_user(name):
+    return "Hello, " + name
+
+def add_numbers(a, b):
+    return a + b
+
+print(greet_user("Rahul"))
+print(add_numbers(5, 15))</code></pre>
+      </div>
+
+      <div class="results">
+        <strong>Output</strong>
+        <pre> Hello, Rahul
+20</pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Lambda Example</h2>
+
+      <div class="codewrap">
+        <div class="code-head">
+          <span>Lambda</span>
+          <button class="btn small copy" data-target="code-lambda">Copy</button>
+        </div>
+        <pre><code id="code-lambda" class="language-python">multiply = lambda a, b: a * b
+print(multiply(4, 5))   # 20</code></pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. Mutable Argument — Problem &amp; Secure Fix</h2>
+
+      <p class="muted">Mutable types: <code>list</code>, <code>dict</code>, <code>set</code>. Modifying them inside a function changes the original object.</p>
+
+      <div class="codewrap">
+        <div class="code-head">
+          <span>Problem (modifies original)</span>
+          <button class="btn small copy" data-target="code-problem">Copy</button>
+        </div>
+        <pre><code id="code-problem" class="language-python">def modify(lst):
+    lst.append(100)     # changes original list
+
+nums = [1, 2, 3]
+modify(nums)
+print(nums)</code></pre>
+      </div>
+
+      <div class="results">
+        <strong>Output</strong>
+        <pre>[1, 2, 3, 100]</pre>
+      </div>
+
+      <div class="codewrap">
+        <div class="code-head">
+          <span>Safe / Secure Method (copy)</span>
+          <button class="btn small copy" data-target="code-safe">Copy</button>
+        </div>
+        <pre><code id="code-safe" class="language-python">def safe_modify(lst):
+    new_list = lst[:]     # create a shallow copy
+    new_list.append(100)
+    return new_list
+
+nums = [1, 2, 3]
+result = safe_modify(nums)
+
+print("Original:", nums)
+print("Modified:", result)</code></pre>
+      </div>
+
+      <div class="results">
+        <strong>Output</strong>
+        <pre>Original: [1, 2, 3]
+Modified: [1, 2, 3, 100]</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Exam-ready notes • Copy code buttons included • Toggle dark/light mode</small>
+  </footer>
+
+  <!-- Inline styles (kept inside body so this snippet is drop-in) -->
+  <style>
+    :root{
+      --bg:#ffffff; --card:#f7f7f7; --text:#0a0a0a; --muted:#555; --accent:#24292f;
+      --code-bg:#111; --code-text:#e6e6e6;
+    }
+    [data-theme="dark"]{
+      --bg:#0b0c0d; --card:#0f1112; --text:#e6e6e6; --muted:#c0c0c0; --accent:#c9d1d9;
+      --code-bg:#0b0c0d; --code-text:#d6e6ff;
+    }
+    .page{
+      background:var(--bg);
+      color:var(--text);
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:28px;
+      box-sizing:border-box;
+    }
+    .header{width:100%;max-width:900px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    h1{font-size:20px;margin:0}
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{background:transparent;border:1px solid var(--muted);color:var(--text);padding:6px 8px;border-radius:6px;cursor:pointer;font-size:13px}
+    .btn.small{padding:4px 8px;font-size:12px}
+    .content{width:100%;max-width:900px}
+    .card{background:var(--card);border-radius:10px;padding:14px;margin:12px 0;box-shadow:0 1px 0 rgba(0,0,0,0.04)}
+    .lead{margin:8px 0 12px}
+    pre{background:var(--code-bg);color:var(--code-text);padding:12px;border-radius:8px;overflow:auto;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;font-size:13px;margin:10px 0}
+    .codewrap{margin-top:8px}
+    .code-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .code-head span{font-weight:600}
+    .list{padding-left:20px;margin:8px 0}
+    .results pre{background:transparent;color:var(--muted);padding:6px;border-radius:6px;border:1px dashed rgba(0,0,0,0.06)}
+    .muted{color:var(--muted);margin:8px 0}
+    .footer{width:100%;max-width:900px;text-align:center;margin-top:18px;color:var(--muted)}
+    /* toggle */
+    .toggle{position:relative;display:inline-block;width:46px;height:26px}
+    .toggle input{display:none}
+    .slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ddd;border-radius:26px;transition:.2s}
+    .slider:before{content:"";position:absolute;height:20px;width:20px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
+    .toggle input:checked + .slider{background:#333}
+    .toggle input:checked + .slider:before{transform:translateX(20px)}
+    /* responsive */
+    @media (max-width:640px){ .page{padding:16px} h1{font-size:16px} pre{font-size:12px} }
+  </style>
+
+  <!-- Inline scripts (copy + theme toggle) -->
+  <script>
+    (function(){
+      const app = document.getElementById('app');
+      const toggle = document.getElementById('themeToggle');
+      // initialize from prefers-color-scheme
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      app.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      toggle.checked = prefersDark;
+
+      toggle.addEventListener('change', () => {
+        app.setAttribute('data-theme', toggle.checked ? 'dark' : 'light');
+      });
+
+      // Copy single code block
+      document.querySelectorAll('.copy').forEach(btn=>{
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-target');
+          const codeEl = document.getElementById(id);
+          if(!codeEl) return;
+          try{
+            await navigator.clipboard.writeText(codeEl.textContent);
+            btn.textContent = 'Copied';
+            setTimeout(()=> btn.textContent = 'Copy', 1200);
+          }catch(e){
+            alert('Copy failed — select and copy manually.');
+          }
+        });
+      });
+
+      // Copy all (concatenate visible code blocks)
+      document.getElementById('copyAll').addEventListener('click', async () => {
+        const codes = Array.from(document.querySelectorAll('pre > code')).map(c => c.textContent.trim()).join('\n\n# ----------\n\n');
+        try{
+          await navigator.clipboard.writeText(codes);
+          const b = document.getElementById('copyAll');
+          b.textContent = 'All Copied';
+          setTimeout(()=> b.textContent = 'Copy All', 1200);
+        }catch(e){
+          alert('Copy failed.');
+        }
+      });
+    })();
+  </script>
+<body>
+    <div class="wrap" role="main" aria-labelledby="title">
+    <h1 id="title">⭐ External / Security Modules in Python – Easy Common Answer</h1>
+
+    <h2>1. What are External Modules?</h2>
+    <p>External modules are extra Python libraries that we install to add new features like security, encryption, hashing, secure connections, etc.</p>
+    <p>They are not built into Python — we install them using <code>pip</code>.</p>
+
+    <h2>⭐ 2. Why External Modules Are Used? (Simple Points)</h2>
+    <ul class="list-plain">
+      <li>To add security features (encryption, hashing).</li>
+      <li>To avoid writing long code manually.</li>
+      <li>To reuse safe, tested functions.</li>
+      <li>To improve program security and performance.</li>
+      <li>To support web, network, cybersecurity functions.</li>
+    </ul>
+
+    <h2>⭐ 3. Security-Related External Modules (Easy List)</h2>
+    <p>(Write 5–6 in exam)</p>
+    <ul class="list-plain">
+      <li><strong>hashlib</strong> – hashing passwords</li>
+      <li><strong>cryptography</strong> – encryption &amp; decryption</li>
+      <li><strong>ssl</strong> – secure HTTPS/TLS connection</li>
+      <li><strong>secrets</strong> – secure random tokens</li>
+      <li><strong>bcrypt</strong> – secure password hashing</li>
+      <li><strong>pyjwt</strong> – JWT security</li>
+      <li><strong>paramiko</strong> – secure SSH connection</li>
+    </ul>
+  </div>
+</body>
+
+<body>
+ 
+  <div class="card" role="main" aria-labelledby="title">
+    <h1 id="title">Illustrate External Modules </h1>
+    <h2>A) hashlib — hashing</h2>
+    <p>Creates a SHA-256 hash of the bytes <code>"hello"</code> and prints its hex digest.</p>
+    <pre><code>import hashlib
+print(hashlib.sha256(b"hello").hexdigest())</code></pre>
+
+    <h2>B) cryptography — encryption (Fernet)</h2>
+    <p>Generates a key, creates a Fernet cipher, encrypts the bytes <code>"data"</code> and prints the token.</p>
+    <pre><code>from cryptography.fernet import Fernet
+
+# generate a key (store this safely if you need to decrypt later)
+key = Fernet.generate_key()
+cipher = Fernet(key)
+
+token = cipher.encrypt(b"data")
+print(token)</code></pre>
+
+    <h2>C) secrets — secure tokens</h2>
+    <p>Generates a secure random hex token (useful for session tokens, CSRF tokens, etc.).</p>
+    <pre><code>import secrets
+print(secrets.token_hex(8))  # prints a 16-character hex token</code></pre>
+
+    <h2>D) ssl — secure connection (OpenSSL version)</h2>
+    <p>Shows the OpenSSL library version used by your Python installation.</p>
+    <pre><code>import ssl
+print(ssl.OPENSSL_VERSION)</code></pre>
+  </div>
+
+</body>
+
+<body style="background-color:#1e1e1e; color:#ffffff; font-family:Arial, sans-serif; padding:20px; line-height:1.6;">
+<div="container">
+  <h2 style="color:#00ffcc;">Steps to Install an External Security Module in Python</h2>
+  
+  <h3 style="color:#ffcc00;">Step 1: Open Command Prompt / Terminal</h3>
+  <p>Open <strong>CMD</strong> (Windows) or <strong>Terminal</strong> (Linux/Mac).</p>
+  
+  <h3 style="color:#ffcc00;">Step 2: Use pip to install the module</h3>
+  <p>Example: Installing the <strong>cryptography</strong> security module.</p>
+  <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;">pip install cryptography</pre>
+  
+  <h3 style="color:#ffcc00;">Step 3: Wait for Installation</h3>
+  <p>Python will download and install the package automatically.</p>
+  
+  <h3 style="color:#ffcc00;">Step 4: Import the Module in Your Program</h3>
+  <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;">from cryptography.fernet import Fernet</pre>
+  
+  <h3 style="color:#ffcc00;">⭐ Small Usage Example</h3>
+  <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;">
+from cryptography.fernet import Fernet
+
+key = Fernet.generate_key()  # create key
+cipher = Fernet(key)
+
+encrypted = cipher.encrypt(b"Hello")
+print(encrypted)
+  </pre>
+<h2 style="color:#00ffcc;">1. What is Secure Coding and Why Important in Python?</h2>
+    <p><strong>Secure coding</strong> = writing code to prevent security problems like hacking or data leaks.</p>
+    <p><strong>Why in Python:</strong> Python is widely used; insecure code can lead to breaches, data loss, or system attacks.</p>
+    <p>Ensures <strong>confidentiality, integrity, and availability (CIA)</strong>.</p>
+
+    <h2 style="color:#00ffcc;">2. Handling Sensitive Info in Interactive Python Sessions</h2>
+    <p><strong>Problem:</strong> <code>input()</code> shows passwords on screen and stores them in history.</p>
+    <p><strong>Solution:</strong> Use <code>getpass</code> to hide input:</p>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code>import getpass
+password = getpass.getpass("Enter password: ")</code></pre>
+    <p><strong>Extra:</strong> Hash passwords, do not store in plain text, clear variables after use.</p>
+
+    <h2 style="color:#00ffcc;">3. Refactor Insecure Code</h2>
+    <p><strong>Insecure:</strong></p>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code>if user_input == "admin":
+    print("Access granted")</code></pre>
+
+    <p><strong>Secure version:</strong></p>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code>import getpass, hashlib
+
+stored_hash = "5f4dcc3b5aa765d61d8327deb882cf99"  # hashed password
+user_input = input("Username: ")
+password = getpass.getpass("Password: ")
+password_hash = hashlib.md5(password.encode()).hexdigest()
+
+if user_input == "admin" and password_hash == stored_hash:
+    print("Access granted")
+else:
+    print("Access denied")</code></pre>
+    <p><strong>Why secure:</strong> Hides password, checks both username & password, no hard-coded plain passwords.</p>
+
+    <h2 style="color:#00ffcc;">4. Conditionals to Prevent Unauthorized Access</h2>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code>user_role = input("Enter role (admin/user/guest): ")
+if user_role == "admin":
+    print("Access granted")
+else:
+    print("Access denied")</code></pre>
+    <p><strong>Explanation:</strong> Only users with correct role can access restricted areas.</p>
+<h1 style="color:#00ffcc;"> File Handling</h1>
+    <h2 style="color:#00ffcc;">1. Python Script to Sum All Numbers in a File</h2>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code>total = 0
+
+with open("numbers.txt", "r") as file:
+    for line in file:
+        numbers = line.split()  # Split line into numbers
+        for num in numbers:
+            total += int(num)   # Convert string to integer and add
+
+print(f"Sum of all numbers: {total}")</code></pre>
+    <p><strong>Notes:</strong> Handles multiple numbers per line and converts each number to int before summing.</p>
+
+    <h2 style="color:#00ffcc;">2. Various Operations Involved in Handling Files</h2>
+    <ul>
+      <li><strong>Opening a file:</strong> <code>open(filename, mode)</code> (Modes: 'r', 'w', 'a', 'rb', 'wb')</li>
+      <li><strong>Reading from a file:</strong> <code>read()</code>, <code>readline()</code>, <code>readlines()</code></li>
+      <li><strong>Writing to a file:</strong> <code>write()</code>, <code>writelines()</code></li>
+      <li><strong>Closing a file:</strong> <code>close()</code> or using <code>with</code></li>
+      <li><strong>Appending:</strong> 'a' mode</li>
+      <li><strong>File deletion & renaming:</strong> <code>os.remove()</code>, <code>os.rename()</code></li>
+    </ul>
+    <p>✅ Use <code>with open()</code> for automatic closing – recommended for secure coding.</p>
+
+    <h2 style="color:#00ffcc;">3. Demonstrating File Handling in Python</h2>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code># Create and write to a file
+with open("example.txt", "w") as f:
+    f.write("Hello World!\n123\nPython File Handling")
+
+# Read from a file
+with open("example.txt", "r") as f:
+    content = f.read()
+    print(content)
+
+# Append to a file
+with open("example.txt", "a") as f:
+    f.write("\nAppending new line.")
+
+# Read line by line
+with open("example.txt", "r") as f:
+    for line in f:
+        print(line.strip())</code></pre>
+
+    <h2 style="color:#00ffcc;">4. Python Script to Count Alphabets, Digits, and Symbols in a File</h2>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code>with open("input.txt", "r") as file:
+    text = file.read()
+
+alphabets = digits = symbols = 0
+for char in text:
+    if char.isalpha():
+        alphabets += 1
+    elif char.isdigit():
+        digits += 1
+    else:
+        symbols += 1
+
+print(f"Alphabets: {alphabets}")
+print(f"Digits: {digits}")
+print(f"Symbols: {symbols}")</code></pre>
+    <p><strong>Explanation:</strong> <code>isalpha()</code> checks letters, <code>isdigit()</code> checks numbers, others are symbols.</p>
+
+    <h2 style="color:#00ffcc;">5. Secure File Operations – Simple Version</h2>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code># Validate file path
+import os
+f = open(os.path.basename("user_input.txt"), "r")
+print(f.read())
+f.close()
+
+# Use with to auto-close
+with open("file.txt", "w") as f:
+    f.write("Hello World")
+
+# Set file permissions
+import os
+os.chmod("file.txt", 0o600)
+
+# Encrypt data
+from cryptography.fernet import Fernet
+key = Fernet.generate_key()
+cipher = Fernet(key)
+with open("data.txt", "rb") as f:
+    encrypted = cipher.encrypt(f.read())
+with open("data_enc.txt", "wb") as f:
+    f.write(encrypted)
+
+# Handle errors
+try:
+    f = open("important.txt", "r")
+    print(f.read())
+    f.close()
+except:
+    print("File error")</code></pre>
+
+
+    <h1 style="color:#00ffcc;">Web / HTTP Requests</h1>
+
+    <h2 style="color:#00ffcc;">1. Types of Web Requests in Python</h2>
+    <p>Python commonly uses the <code>requests</code> library to handle web/HTTP requests.</p>
+    <ul>
+      <li><strong>GET</strong> – Retrieve data from a server.</li>
+      <li><strong>POST</strong> – Send data to a server for processing.</li>
+      <li><strong>PUT</strong> – Update existing data on a server.</li>
+      <li><strong>DELETE</strong> – Remove data from a server.</li>
+      <li><strong>HEAD</strong> – Fetch headers only.</li>
+      <li><strong>OPTIONS</strong> – Fetch allowed HTTP methods.</li>
+    </ul>
+
+    <h2 style="color:#00ffcc;">2. Difference Between GET and POST Requests</h2>
+    <table style="width:100%; border-collapse: collapse; color:#ffffff;">
+      <tr style="border-bottom:1px solid #ffffff;">
+        <th style="text-align:left; padding:5px;">Feature</th>
+        <th style="text-align:left; padding:5px;">GET Request</th>
+        <th style="text-align:left; padding:5px;">POST Request</th>
+      </tr>
+      <tr>
+        <td style="padding:5px;">Purpose</td>
+        <td style="padding:5px;">Retrieve data</td>
+        <td style="padding:5px;">Send or submit data</td>
+      </tr>
+      <tr>
+        <td style="padding:5px;">Data in URL</td>
+        <td style="padding:5px;">Yes, visible in query string</td>
+        <td style="padding:5px;">No, sent in request body</td>
+      </tr>
+      <tr>
+        <td style="padding:5px;">Size Limit</td>
+        <td style="padding:5px;">Limited by URL length</td>
+        <td style="padding:5px;">No practical limit</td>
+      </tr>
+      <tr>
+        <td style="padding:5px;">Caching</td>
+        <td style="padding:5px;">Can be cached</td>
+        <td style="padding:5px;">Usually not cached</td>
+      </tr>
+      <tr>
+        <td style="padding:5px;">Security</td>
+        <td style="padding:5px;">Less secure (data visible)</td>
+        <td style="padding:5px;">More secure (data in body)</td>
+      </tr>
+    </table>
+
+    <h3 style="color:#00ffcc;">Python Example:</h3>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code># GET
+requests.get("https://example.com?user=admin")
+
+# POST
+requests.post("https://example.com/login", data={"user":"admin"})</code></pre>
+
+    <h2 style="color:#00ffcc;">3. Handling Web Requests in Python</h2>
+    <p><strong>Steps:</strong></p>
+    <ol>
+      <li>Import the <code>requests</code> library.</li>
+      <li>Send the HTTP request (<code>GET</code>, <code>POST</code>, etc.).</li>
+      <li>Check response status: <code>response.status_code</code>.</li>
+      <li>Access response content: <code>response.text</code> or <code>response.json()</code>.</li>
+      <li>Handle exceptions for network errors or invalid responses.</li>
+    </ol>
+
+    <h3 style="color:#00ffcc;">Example:</h3>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code>import requests
+
+try:
+    response = requests.get("https://example.com")
+    if response.status_code == 200:
+        print("Success")
+        print(response.text)
+    else:
+        print("Error:", response.status_code)
+except requests.exceptions.RequestException as e:
+    print("Request failed:", e)</code></pre>
+
+    <h2 style="color:#00ffcc;">4. Python Program to Send GET Request and Display HTML</h2>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code>import requests
+
+url = "https://www.example.com"
+response = requests.get(url)
+
+if response.status_code == 200:
+    print("HTML content of the page:\n")
+    print(response.text)
+else:
+    print("Failed to fetch page:", response.status_code)</code></pre>
+
+    <p><strong>Explanation:</strong></p>
+    <ul>
+      <li><code>requests.get(url)</code> → Sends a GET request.</li>
+      <li><code>response.text</code> → Contains the HTML content of the page.</li>
+      <li>Status code 200 → Request successful.</li>
+    </ul>
+    <h1 style="color:#00ffcc;">Data Validation / Security Checks</h1>
+
+    <h2 style="color:#00ffcc;">1. Validate Password Length and Digit</h2>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code>def validate_password(password):
+    if len(password) >= 8 and any(char.isdigit() for char in password):
+        return True
+    else:
+        return False
+
+# Example usage
+password = "mypassword1"
+if validate_password(password):
+    print("Password is valid")
+else:
+    print("Password is invalid")</code></pre>
+    <p><strong>Explanation:</strong> Ensures password is at least 8 characters and contains at least one digit.</p>
+
+    <h2 style="color:#00ffcc;">2. Securely Store Username and Password</h2>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code>import getpass
+
+def store_credentials():
+    username = input("Enter username: ")
+    password = getpass.getpass("Enter password: ")  # hides input
+
+    # Security criteria
+    if len(password) >= 8 and any(char.isdigit() for char in password):
+        print("Credentials stored securely")
+        return username, password
+    else:
+        print("Password must be at least 8 characters and include a digit")
+        return None, None
+
+# Example usage
+user, pwd = store_credentials()</code></pre>
+    <p><strong>Explanation:</strong> Uses <code>getpass</code> to hide input and checks password criteria before storing.</p>
+
+    <h2 style="color:#00ffcc;">3. Importance of Input Validation in Preventing Injection Attacks</h2>
+    <p><strong>Why:</strong> Prevents malicious data execution like SQL injection, command injection, or XSS.</p>
+    <p><strong>How in Python:</strong></p>
+    <ul>
+      <li>Check length and type of user input</li>
+      <li>Use regular expressions to validate allowed characters</li>
+      <li>Escape or sanitize input before using in commands, queries, or HTML</li>
+    </ul>
+
+    <h3 style="color:#00ffcc;">Example:</h3>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code>import re
+
+user_input = input("Enter username: ")
+
+# Only allow letters, numbers, and underscores
+if re.fullmatch(r'\w+', user_input):
+    print("Valid input")
+else:
+    print("Invalid input detected!")</code></pre>
+    <p><strong>Key Points:</strong> Input validation is the first line of defense. Never trust user input and combine validation with parameterized queries or escaping functions for full security.</p>
+
+    <h3 style="color:#00ffcc;">Exam-friendly Summary:</h3>
+    <ul>
+      <li>Password must have ≥8 characters and at least 1 digit</li>
+      <li>Use <code>getpass</code> to hide sensitive input</li>
+      <li>Input validation prevents injection attacks</li>
+      <li>Use regex or type checks to validate input</li>
+    </ul>
+
+     <h1 style="color:#00ffcc;">Data / Algorithmic Processing</h1>
+
+    <h2 style="color:#00ffcc;">1. List Numbers Ending with 4 in a Set</h2>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code># Given set of numbers
+numbers = [14, 23, 34, 45, 54, 64, 75]
+
+# Find numbers ending with 4
+numbers_ending_with_4 = [num for num in numbers if num % 10 == 4]
+
+print("Numbers ending with 4:", numbers_ending_with_4)</code></pre>
+    <p><strong>Explanation:</strong> <code>% 10</code> gives the last digit. List comprehension filters numbers ending with 4.</p>
+
+    <h2 style="color:#00ffcc;">2. Count Number of 1s and 0s in a Binary String</h2>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code>binary_string = "1011001010"
+
+count_1 = binary_string.count('1')
+count_0 = binary_string.count('0')
+
+print("Number of 1s:", count_1)
+print("Number of 0s:", count_0)</code></pre>
+    <p><strong>Explanation:</strong> <code>str.count()</code> counts occurrences of a character efficiently in a binary string.</p>
+
+    <h2 style="color:#00ffcc;">3. Count Number of Old Age Voters</h2>
+    <pre style="background-color:#2e2e2e; padding:10px; border-radius:5px;"><code># List of voter ages
+voters = [18, 25, 65, 70, 55, 80, 60, 45]
+old_age_limit = 60  # Age considered as old
+
+old_voters = [age for age in voters if age >= old_age_limit]
+
+print("Number of old age voters:", len(old_voters))</code></pre>
+    <p><strong>Explanation:</strong> Filters voters with age ≥ 60 and counts them using <code>len()</code>.</p>
+
+    <h3 style="color:#00ffcc;">Exam-friendly Notes:</h3>
+    <ul>
+      <li><code>% 10</code> → get last digit of a number</li>
+      <li><code>str.count()</code> → count occurrences of characters in a string</li>
+      <li>Use list comprehension for filtering efficiently</li>
+      <li><code>len()</code> → count elements in a list</li>
+    </ul>
+
+  </div>
+</body>
+
+
+<script>
+  // theme persistence and toggle
+  const body = document.body;
+  const toggle = document.getElementById('toggleTheme');
+
+  // load saved theme
+  if (localStorage.getItem('spring-theme') === 'dark') {
+    body.classList.add('dark');
+  }
+
+  // toggle theme
+  toggle.addEventListener('click', () => {
+    body.classList.toggle('dark');
+    localStorage.setItem(
+      'spring-theme',
+      body.classList.contains('dark') ? 'dark' : 'light'
+    );
+  });
+</script>
+</html>
